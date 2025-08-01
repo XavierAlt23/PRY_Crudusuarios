@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <title>CRUD de Usuarios - Sistema de Gestión</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f238 0%, #f38b2a 100%);
+            min-height: 100vh;
+        }
+        .main-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        .btn-custom {
+            border-radius: 15px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: none;
+        }
+        .btn-primary-custom {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+        }
+        .btn-success-custom {
+            background: linear-gradient(45deg, #28a745, #1e7e34);
+            color: white;
+        }
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .title-section {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .icon-large {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-people-fill me-2"></i>
+                Sistema CRUD
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./app/crear.php">Usuarios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./calculadora.php">Calculadora</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./conexion/db.php">Base de Datos</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="main-card p-5">
+                    <!-- Header -->
+                    <div class="text-center mb-5">
+                        <i class="bi bi-database-gear icon-large title-section"></i>
+                        <h1 class="display-4 fw-bold title-section mb-3">
+                            Sistema CRUD de Usuarios
+                        </h1>
+                        <p class="lead text-muted">
+                            Gestiona usuarios de manera eficiente con nuestro sistema completo
+                        </p>
+                    </div>
+
+                    <!-- Cards de Acciones -->
+                    <div class="row g-4">
+                        <!-- Card Base de Datos -->
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <i class="bi bi-server text-primary mb-3" style="font-size: 2.5rem;"></i>
+                                    <h5 class="card-title fw-bold">Base de Datos</h5>
+                                    <p class="card-text text-muted">
+                                        Accede a la configuración y estado de la base de datos
+                                    </p>
+                                    <a href="./conexion/db.php" class="btn btn-primary-custom btn-custom">
+                                        <i class="bi bi-database me-2"></i>
+                                        Ir a Base de Datos
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Crear Usuario -->
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <i class="bi bi-person-plus-fill text-success mb-3" style="font-size: 2.5rem;"></i>
+                                    <h5 class="card-title fw-bold">Gestión de Usuarios</h5>
+                                    <p class="card-text text-muted">
+                                        Crear, editar y administrar usuarios del sistema
+                                    </p>
+                                    <a href="./app/crear.php" class="btn btn-success-custom btn-custom">
+                                        <i class="bi bi-plus-circle me-2"></i>
+                                        Gestionar Usuarios
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Listar Usuarios -->
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <i class="bi bi-list-ul text-info mb-3" style="font-size: 2.5rem;"></i>
+                                    <h5 class="card-title fw-bold">Listar Usuarios</h5>
+                                    <p class="card-text text-muted">
+                                        Ver todos los usuarios registrados en el sistema
+                                    </p>
+                                    <a href="./app/listar.php" class="btn btn-info btn-custom" style="background: linear-gradient(45deg, #17a2b8, #138496); color: white;">
+                                        <i class="bi bi-eye me-2"></i>
+                                        Ver Usuarios
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Calculadora -->
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <i class="bi bi-calculator text-warning mb-3" style="font-size: 2.5rem;"></i>
+                                    <h5 class="card-title fw-bold">Calculadora</h5>
+                                    <p class="card-text text-muted">
+                                        Herramientas de cálculo interactivas
+                                    </p>
+                                    <a href="./calculadora.php" class="btn btn-warning btn-custom" style="background: linear-gradient(45deg, #ffc107, #e0a800); color: white;">
+                                        <i class="bi bi-calculator me-2"></i>
+                                        Abrir Calculadora
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Información adicional -->
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <div class="alert alert-info border-0 rounded-4" role="alert">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-info-circle-fill me-3" style="font-size: 1.5rem;"></i>
+                                    <div>
+                                        <h6 class="alert-heading mb-1">¡Bienvenido al Sistema!</h6>
+                                        <p class="mb-0">Utiliza las opciones de arriba para navegar por el sistema de gestión de usuarios.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 bg-dark text-light">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="bi bi-code-slash me-2"></i>
+                Sistema CRUD de Usuarios © 2025
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
